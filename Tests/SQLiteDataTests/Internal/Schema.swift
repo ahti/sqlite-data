@@ -82,6 +82,7 @@ extension ScopedModel {
   static let all = Self.where { !$0.isDeleted }
 }
 
+#if canImport(CloudKit)
 @available(iOS 17, macOS 14, tvOS 17, watchOS 10, *)
 func database(
   containerIdentifier: String,
@@ -249,3 +250,4 @@ func database(
   }
   return database
 }
+#endif

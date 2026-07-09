@@ -1,4 +1,5 @@
 public import Foundation
+public import GRDB
 public import GRDBSQLite
 public import StructuredQueriesCore
 
@@ -139,6 +140,13 @@ struct SQLiteQueryDecoder: QueryDecoder {
         """
       )
     #endif
+  }
+
+  @inlinable
+  mutating func decodeDatabaseValue() -> DatabaseValue? {
+    defer { currentIndex += 1 }
+    let dbValue = DatabaseValue(sqliteStatement: statement, index: currentIndex)
+    return dbValue.isNull ? nil : dbValue
   }
 }
 

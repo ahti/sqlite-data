@@ -1,8 +1,9 @@
+#if canImport(CloudKit)
 import DependenciesTestSupport
 import Foundation
 import GRDB
 import InlineSnapshotTesting
-import SQLite3
+import GRDBSQLite
 import SQLiteData
 import SQLiteDataTestSupport
 import SnapshotTesting
@@ -1216,9 +1217,12 @@ struct PrimaryKeyMigrationTests {
 @DatabaseFunction private func uuid() -> UUID { DependencyValues._current.uuid() }
 @DatabaseFunction private func customUUID() -> UUID { DependencyValues._current.uuid() }
 
+#if canImport(CloudKit)
 extension SQLiteSchema {
   static let `default` =
     Self
     .where { !$0.name.hasPrefix("sqlite_") }
     .order(by: \.name)
 }
+#endif
+#endif

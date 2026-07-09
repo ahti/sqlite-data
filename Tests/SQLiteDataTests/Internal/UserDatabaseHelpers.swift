@@ -1,6 +1,7 @@
 import GRDB
 import SQLiteData
 
+#if canImport(CloudKit)
 extension UserDatabase {
   func userWrite<T: Sendable>(
     _ updates: @Sendable (Database) throws -> T
@@ -23,3 +24,4 @@ extension UserDatabase {
     }
   }
 }
+#endif
